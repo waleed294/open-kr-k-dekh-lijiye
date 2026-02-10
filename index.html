@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Suhana ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: pink;
+  font-family: 'Comic Sans MS', cursive;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+  color: black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating hearts background */
+.floating-heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* Main container */
+#page {
+  z-index: 5;
+  width: 90%;
+  max-width: 600px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Start title */
+h1 {
+  font-size: 3em;
+  cursor: pointer;
+}
+
+/* Message text */
+.message {
+  font-size: 1.6em;
+  margin: 20px 0;
+  display: none;
+  transition: 0.3s;
+}
+
+/* Buttons row */
+.buttons {
+  display: none;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 25px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Accept always above */
+#acceptBtn {
+  z-index: 9999;
+  position: relative;
+}
+
+/* Celebration + Praise GIF */
+#gifBox {
+  display: none;
+  margin-top: 25px;
+}
+
+#gifBox img {
+  max-width: 280px;
+}
+
+/* Celebration text */
+#yayText {
+  display: none;
+  font-size: 3em;
+  font-weight: bold;
+  margin-top: 15px;
+  color: deeppink;
+  text-shadow: 2px 2px white;
+}
+
+/* Next button (Celebration + Praise) */
+#nextBtn {
+  display: none;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="page">
+
+  <!-- START SCREEN -->
+  <h1 id="startTitle">❤️ Suhana, Click Here ❤️</h1>
+
+  <!-- MAIN MESSAGE -->
+  <div class="message" id="mainMessage"></div>
+
+  <!-- APOLOGY BUTTONS -->
+  <div class="buttons" id="buttonBox">
+    <button id="acceptBtn">I Accept ❤️</button>
+    <button id="refuseBtn">I Refuse</button>
+  </div>
+
+  <!-- Celebration Text -->
+  <div id="yayText">YAYYYYY!!! 🎉❤️</div>
+
+  <!-- NEXT Button (Celebration + Praise) -->
+  <button id="nextBtn">NEXT</button>
+
+  <!-- GIF Box -->
+  <div id="gifBox">
+    <img id="gifImage" src="">
+  </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+const startTitle = document.getElementById("startTitle");
+const mainMessage = document.getElementById("mainMessage");
+const buttonBox = document.getElementById("buttonBox");
+
+const acceptBtn = document.getElementById("acceptBtn");
+const refuseBtn = document.getElementById("refuseBtn");
+
+const yayText = document.getElementById("yayText");
+const nextBtn = document.getElementById("nextBtn");
+
+const gifBox = document.getElementById("gifBox");
+const gifImage = document.getElementById("gifImage");
+
+const music = document.getElementById("music");
+
+let stage = "apology";
+let scale = 1;
+let moveUp = 0;
+let praiseIndex = 0;
+
+/* Apology excuses */
+const excuses = [
+  "Suhana please forgive me 😔",
+  "I made a mistake, my love 💔",
+  "I never wanted to hurt you 😢",
+  "You mean everything to me 🙏",
+  "I promise I'll do better 💖"
+];
+
+/* Praise texts */
+const praises = [
+  "Suhana, your smile lights up my world every day.",
+  "Suhana, your love makes me a better person.",
+  "Suhana, your laughter is my favorite sound.",
+  "Suhana, you are the most beautiful soul.",
+  "Suhana, your kindness inspires me always.",
+  "Suhana, your hugs feel like home.",
+  "Suhana, I’m grateful for you every moment.",
+  "Suhana, you are my peace and happiness.",
+  "Suhana, I love you more than words can say.",
+  "Suhana, you are my forever Valentine ❤️"
+];
+
+/* Praise GIFs */
+const praiseGifs = [
+  "2.gif","3.gif","4.gif","5.gif","6.gif",
+  "7.gif","8.gif","9.gif","10.gif","11.gif"
+];
+
+/* Floating hearts */
+function createFloatingHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }, 400);
+}
+createFloatingHearts();
+
+/* START CLICK */
+startTitle.onclick = () => {
+  music.play();
+
+  startTitle.style.display = "none";
+
+  mainMessage.style.display = "block";
+  buttonBox.style.display = "flex";
+
+  mainMessage.innerHTML =
+    "Suhana, I’m truly sorry for not prioritizing you. I want to make everything right.";
+};
+
+/* REFUSE CLICK (Apology only) */
+refuseBtn.onclick = () => {
+  if(stage === "apology") {
+
+    mainMessage.innerHTML =
+      excuses[Math.floor(Math.random() * excuses.length)];
+
+    refuseBtn.innerHTML = "Try Again";
+
+    moveUp -= 10;
+    mainMessage.style.transform = `translateY(${moveUp}px)`;
+
+    scale += 0.3;
+    acceptBtn.style.transform = `scale(${scale})`;
+  }
+};
+
+/* ACCEPT CLICK → Celebration */
+acceptBtn.onclick = () => {
+  stage = "celebration";
+
+  mainMessage.style.display = "none";
+  buttonBox.style.display = "none";
+
+  yayText.style.display = "block";
+
+  gifBox.style.display = "block";
+  gifImage.src = "1.gif";
+
+  nextBtn.style.display = "inline-block";
+};
+
+/* NEXT CLICK */
+nextBtn.onclick = () => {
+
+  if(stage === "celebration") {
+    stage = "praise";
+
+    yayText.style.display = "none";
+    mainMessage.style.display = "block";
+
+    showPraise();
+  }
+
+  else if(stage === "praise") {
+    showPraise();
+  }
+};
+
+/* Praise function */
+function showPraise() {
+
+  if(praiseIndex < praises.length) {
+
+    mainMessage.innerHTML = praises[praiseIndex];
+    gifImage.src = praiseGifs[praiseIndex];
+
+    praiseIndex++;
+
+  } else {
+
+    mainMessage.innerHTML =
+      "❤️ Suhana, you are my everything. Happy Valentine’s Day ❤️";
+
+    nextBtn.style.display = "none";
+    gifBox.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
